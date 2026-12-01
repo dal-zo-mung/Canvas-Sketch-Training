@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas width="600" height="600"></canvas>
+    <script>
+        const canvasY = document.querySelector('canvas')
+        const context = canvasY.getContext('2d');
+
+        const x = 50;
+        const y = 50;
+        const w = 50;
+        const h = 50;
+        const gap = 20;
+        const inner = 10;
+        const reduce = 10;
+
+        context.fillStyle = 'black';
+        context.fillRect(x, y, w*6.6, h*6.6);
+        for(let i = 0; i<5; i++){
+            for(let j = 0; j<5; j++){
+                const posX = x + (w+gap)*j;
+                const posY = y + (w+gap)*i;
+                context.strokeStyle = 'white';
+                context.strokeRect(posX,posY, w, h);
+                if(Math.random()>0.5){   
+                    context.beginPath();
+                    context.rect(posX+inner, posY+inner, w-reduce*2, h-reduce*2);
+                    context.stroke();
+                }
+            }
+        }
+
+        
+        const myfavArtist = ["Selena Gomez", "Justin Bieber", "Post Malone"];
+        function listArtist(){
+            console.log(myfavArtist);
+        }
+        listArtist(myfavArtist)
+        for(let i = 0; i< 3; i++){
+            console.log(i, myfavArtist[i])
+        }
+        myfavArtist.forEach(artist => {
+            console.log(artist)
+        } )
+    </script>
+</body>
+</html>

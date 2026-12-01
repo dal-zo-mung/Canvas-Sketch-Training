@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas width="600" height="600"></canvas>
+    <script> 
+        let canvasX = document.querySelector('canvas');
+        let context = canvasX.getContext('2d');
+
+        const w = 60;
+        const h = 60;
+        const gap = 20; 
+        let x, y;
+
+        for(let column = 0; column<5; column++){
+            for(let row = 0; row<5; row++){
+
+                x = 150 + ( w +  gap ) * column;
+                y = 150 + (h + gap) * row;
+
+                context.beginPath();
+                context.lineWidth=4;
+                context.rect(x, y, w, h);
+                context.stroke();
+
+                let inner = 8;
+                let reduce = 17;
+                // context.beginPath();
+                // context.lineWidth=4;
+                // context.rect(x+inner, y+inner, w-reduce, h-reduce);
+                // context.stroke();
+                
+                // if(column > 0 && column <4){   
+                //     context.beginPath();
+                //     context.lineWidth=4;
+                //     context.rect(x+inner, y+inner, w-reduce, h-reduce);
+                //     context.stroke();
+                // }
+
+                // Math.random fucntion logic for fun
+                if(Math.random()>0.5){   
+                    context.beginPath();
+                    context.lineWidth=4;
+                    context.rect(x+inner, y+inner, w-reduce, h-reduce);
+                    context.stroke();
+                }
+            }
+        }
+
+        // `For` function loop
+        let menu = ['one', 'two', 'three', 'four']; 
+        for(let i = 0; i<menu.length; i++){
+            console.log(menu[i]);
+        };
+        let numberContainer = [];
+        for(let i = 0; i<10; i++){
+            numberContainer.push(0+i);
+        };
+        console.log(numberContainer);
+
+        // `ForEach` function loop
+        menu.forEach(item => {
+            console.log(item);
+        })
+    </script>
+
+</body>
+</html>

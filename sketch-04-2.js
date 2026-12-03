@@ -18,7 +18,6 @@ const params ={
   frame: 0,
   animate: true,
   lineCap: 'butt',
-
 }
 
 const sketch = () => {
